@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FortisCo AI BOQ Estimator</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #065f46 100%);
+        }
+        .drawing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: #3b82f6;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i data-feather="box" class="h-8 w-8 text-blue-600"></i>
+                        <span class="ml-2 text-xl font-bold text-gray-900">FortisCo AI</span>
+                    </div>
+                </div>
+                <div class="hidden md:ml-6 md:flex md:items-center md:space-x-8">
+                    <a href="#" class="text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 border-blue-500 text-sm font-medium">Home</a>
+                    <a href="#workflow" class="text-gray-500 hover:text-gray-900 inline-flex items-center px-1 pt-1 text-sm font-medium">Workflow</a>
+                    <a href="#features" class="text-gray-500 hover:text-gray-900 inline-flex items-center px-1 pt-1 text-sm font-medium">Features</a>
+                    <a href="#pricing" class="text-gray-500 hover:text-gray-900 inline-flex items-center px-1 pt-1 text-sm font-medium">Pricing</a>
+                    <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-sm font-medium">Get Started</button>
+                </div>
+                <div class="-mr-2 flex items-center md:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500" aria-controls="mobile-menu" aria-expanded="false">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="gradient-bg text-white">
+        <div class="max-w-7xl mx-auto py-24 px-4 sm:py-32 sm:px-6 lg:px-8">
+            <div class="text-center" data-aos="fade-up">
+                <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+                    AI-Powered BOQ Estimation
+                </h1>
+                <p class="mt-6 max-w-3xl mx-auto text-xl">
+                    Transform architectural, structural and MEP drawings into accurate Bill of Quantities in minutes, not days.
+                </p>
+                <div class="mt-10 flex justify-center space-x-4">
+                    <a href="#" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-blue-700 bg-white hover:bg-gray-100">
+                        Try Demo
+                    </a>
+                    <a href="#" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-800 hover:bg-blue-700">
+                        Contact Sales
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Workflow Section -->
+    <div id="workflow" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                    How It Works
+                </h2>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Our AI interprets your drawings and generates BOQ estimates with Nigerian-specific pricing.
+                </p>
+            </div>
+
+            <div class="relative">
+                <div class="grid md:grid-cols-4 gap-8">
+                    <!-- Step 1 -->
+                    <div class="relative process-step" data-aos="fade-up" data-aos-delay="100">
+                        <div class="relative z-10 flex flex-col items-center text-center p-6 bg-white rounded-lg shadow-md h-full">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-500 text-white">
+                                <i data-feather="upload"></i>
+                            </div>
+                            <h3 class="mt-4 text-lg font-medium text-gray-900">Upload Drawings</h3>
+                            <p class="mt-2 text-base text-gray-500">
+                                Upload PDF, DWG or BIM files of architectural, structural and MEP drawings.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative process-step" data-aos="fade-up" data-aos-delay="200">
+                        <div class="relative z-10 flex flex-col items-center text-center p-6 bg-white rounded-lg shadow-md h-full">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-500 text-white">
+                                <i data-feather="eye"></i>
+                            </div>
+                            <h3 class="mt-4 text-lg font-medium text-gray-900">AI Interpretation</h3>
+                            <p class="mt-2 text-base text-gray-500">
+                                Our AI detects walls, slabs, beams, ducts and other construction elements.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative process-step" data-aos="fade-up" data-aos-delay="300">
+                        <div class="relative z-10 flex flex-col items-center text-center p-6 bg-white rounded-lg shadow-md h-full">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-500 text-white">
+                                <i data-feather="calculator"></i>
+                            </div>
+                            <h3 class="mt-4 text-lg font-medium text-gray-900">Quantity Takeoff</h3>
+                            <p class="mt-2 text-base text-gray-500">
+                                Automatic calculation of areas, volumes and counts for all elements.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative" data-aos="fade-up" data-aos-delay="400">
+                        <div class="relative z-10 flex flex-col items-center text-center p-6 bg-white rounded-lg shadow-md h-full">
+                            <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-500 text-white">
+                                <i data-feather="file-text"></i>
+                            </div>
+                            <h3 class="mt-4 text-lg font-medium text-gray-900">BOQ Generation</h3>
+                            <p class="mt-2 text-base text-gray-500">
+                                Structured BOQ output with Nigerian pricing based on your cost database.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div id="features" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                    Powerful Features
+                </h2>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Everything you need to automate your BOQ estimation process.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-green-100 text-green-600 mb-4">
+                        <i data-feather="layers"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Multi-Drawing Support</h3>
+                    <p class="text-gray-500">
+                        Works with architectural, structural and MEP drawings in PDF, DWG, IFC and RVT formats.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-purple-100 text-purple-600 mb-4">
+                        <i data-feather="database"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Nigeria-Specific Pricing</h3>
+                    <p class="text-gray-500">
+                        Integrated with NIQS rates and your own cost database for accurate local estimates.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-yellow-100 text-yellow-600 mb-4">
+                        <i data-feather="refresh-cw"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Real-Time Updates</h3>
+                    <p class="text-gray-500">
+                        Automatically updates BOQs when drawings change, saving revision time.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="bg-white p-6 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-red-100 text-red-600 mb-4">
+                        <i data-feather="bar-chart-2"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Cost Analytics</h3>
+                    <p class="text-gray-500">
+                        Compare estimates across projects and track cost trends over time.
+                    </p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="bg-white p-6 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-blue-100 text-blue-600 mb-4">
+                        <i data-feather="users"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Team Collaboration</h3>
+                    <p class="text-gray-500">
+                        Share BOQs with your team and clients with controlled access levels.
+                    </p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="bg-white p-6 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-100 text-indigo-600 mb-4">
+                        <i data-feather="download"></i>
+                    </div>
+                    <h3 class="text-lg font-medium text-gray-900 mb-2">Multiple Export Formats</h3>
+                    <p class="text-gray-500">
+                        Export BOQs to Excel, PDF, or integrate directly with your project management tools.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drawing Types Section -->
+    <div class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                    Supported Drawing Types
+                </h2>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Our AI understands all major construction drawing formats.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Architectural -->
+                <div class="drawing-card transition-all duration-300 ease-in-out" data-aos="fade-up" data-aos-delay="100">
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md h-full">
+                        <img class="w-full h-48 object-cover" src="http://static.photos/architecture/640x360/1" alt="Architectural Drawing">
+                        <div class="p-6">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 bg-blue-500 rounded-md p-2">
+                                    <i data-feather="home" class="h-6 w-6 text-white"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <h3 class="text-lg font-medium text-gray-900">Architectural</h3>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-gray-500">
+                                Walls, doors, windows, finishes, flooring, ceiling details and more.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Structural -->
+                <div class="drawing-card transition-all duration-300 ease-in-out" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md h-full">
+                        <img class="w-full h-48 object-cover" src="http://static.photos/construction/640x360/2" alt="Structural Drawing">
+                        <div class="p-6">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 bg-green-500 rounded-md p-2">
+                                    <i data-feather="codepen" class="h-6 w-6 text-white"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <h3 class="text-lg font-medium text-gray-900">Structural</h3>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-gray-500">
+                                Beams, columns, slabs, foundations, reinforcement details and concrete specs.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MEP -->
+                <div class="drawing-card transition-all duration-300 ease-in-out" data-aos="fade-up" data-aos-delay="300">
+                    <div class="bg-white rounded-lg overflow-hidden shadow-md h-full">
+                        <img class="w-full h-48 object-cover" src="http://static.photos/technology/640x360/3" alt="MEP Drawing">
+                        <div class="p-6">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 bg-purple-500 rounded-md p-2">
+                                    <i data-feather="cpu" class="h-6 w-6 text-white"></i>
+                                </div>
+                                <div class="ml-3">
+                                    <h3 class="text-lg font-medium text-gray-900">MEP</h3>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-gray-500">
+                                Plumbing, electrical, HVAC, fire protection and other mechanical systems.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Section -->
+    <div id="pricing" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">
+                    Simple, Transparent Pricing
+                </h2>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 mx-auto">
+                    Choose the plan that works for your business needs.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Basic Plan -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="px-6 py-8">
+                        <h3 class="text-lg font-medium text-gray-900">Starter</h3>
+                        <div class="mt-4 flex items-baseline">
+                            <span class="text-4xl font-extrabold text-gray-900">₦99,999</span>
+                            <span class="ml-1 text-lg font-medium text-gray-500">/mo</span>
+                        </div>
+                        <p class="mt-4 text-gray-500">
+                            For small projects and individual QS professionals.
+                        </p>
+                        <ul class="mt-6 space-y-4">
+                            <li class="flex items-start">
+                                <i data-feather="check" class="h-5 w-5 text-green-500"></i>
+                                <span class="ml-3 text-gray-500">Up to 5 drawings/month</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check" class="h-5 w-5 text-green-500"></i>
+                                <span class="ml-3 text-gray-500">Basic BOQ output</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check" class="h-5 w-5 text-green-500"></i>
+                                <span class="ml-3 text-gray-500">Standard NIQS rates</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
+                        <button class="w-full flex justify-center items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-blue-600 hover:bg-blue-700">
+                            Get Started
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform scale-105" data-aos="fade-up" data-aos-delay="200">
+                    <div class="px-6 py-8">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-medium text-gray-900">Professional</h3>
+                            <span class="px-3 py-1 text-xs font-semibold text-blue-800 bg-blue-100 rounded-full">Most Popular</span>
+                        </div>
+                        <div class="mt-4 flex items-baseline">
+                            <span class="text-4xl font-extrabold text-gray-900">₦299,999</span>
+                            <span class="ml-1 text-lg font-medium text-gray-500">/mo</span>
+                        </div>
+                        <p class="mt-4 text-gray-500">
+                            For medium-sized construction firms and QS teams.
+                        </p>
+                        <ul class="mt-6 space-y-4">
+                            <li class="flex items-start">
+                                <i data-feather="check" class="h-5 w-5 text-green-500"></i>
+                                <span class="ml-3 text-gray-500">Up to 20 drawings/month</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check" class="h-5 w-5 text-green-500"></i>
+                                <span class="ml-3 text-gray-500">Detailed BOQ with sections</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check" class="h-5 w-5 text-green-500"></i>
+                                <span class="ml-3 text-gray-500">Custom rate library</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check" class="h-5 w-5 text-green-500"></i>
+                                <span class="ml-3 text-gray-500">Team collaboration</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
+                        <button class="w-full flex justify-center items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-blue-600 hover:bg-blue-700">
+                            Get Started
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="px-6 py-8">
+                        <h3 class="text-lg font-medium text-gray-900">Enterprise</h3>
+                        <div class="mt-4 flex items-baseline">
+                            <span class="text-4xl font-extrabold text-gray-900">₦499,999</span>
+                            <span class="ml-1 text-lg font-medium text-gray-500">/mo</span>
+                        </div>
+                        <p class="mt-4 text-gray-500">
+                            For large construction firms with unlimited needs.
+                        </p>
+                        <ul class="mt-6 space-y-4">
+                            <li class="flex items-start">
+                                <i data-feather="check" class="h-5 w-5 text-green-500"></i>
+                                <span class="ml-3 text-gray-500">Unlimited drawings</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check" class="h-5 w-5 text-green-500"></i>
+                                <span class="ml-3 text-gray-500">Full BOQ automation</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check" class="h-5 w-5 text-green-500"></i>
+                                <span class="ml-3 text-gray-500">API integration</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check" class="h-5 w-5 text-green-500"></i>
+                                <span class="ml-3 text-gray-500">Dedicated support</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check" class="h-5 w-5 text-green-500"></i>
+                                <span class="ml-3 text-gray-500">Custom development</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="px-6 py-4 bg-gray-50 border-t border-gray-200">
+                        <button class="w-full flex justify-center items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-base font-medium text-white bg-blue-600 hover:bg-blue-700">
+                            Contact Sales
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="gradient-bg text-white">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8 lg:flex lg:items-center lg:justify-between">
+            <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl" data-aos="fade-right">
+                <span class="block">Ready to transform your BOQ process?</span>
+                <span class="block text-blue-200">Start your free trial today.</span>
+            </h2>
+            <div class="mt-8 flex lg:mt-0 lg:flex-shrink-0" data-aos="fade-left">
+                <div class="inline-flex rounded-md shadow">
+                    <a href="#" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-blue-600 bg-white hover:bg-gray-50">
+                        Get started
+                    </a>
+                </div>
+                <div class="ml-3 inline-flex rounded-md shadow">
+                    <a href="#" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-800 hover:bg-blue-700">
+                        Live demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:py-16 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Product</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Features</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Pricing</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Demo</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Updates</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Resources</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Documentation</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Tutorials</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Blog</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Company</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">About</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Careers</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Contact</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Partners</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Legal</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Privacy</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Terms</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-8 md:flex md:items-center md:justify-between">
+                <div class="flex space-x-6 md:order-2">
+                    <a href="#" class="text-gray-400 hover:text-gray-300">
+                        <i data-feather="facebook" class="h-6 w-6"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-gray-300">
+                        <i data-feather="twitter" class="h-6 w-6"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-gray-300">
+                        <i data-feather="linkedin" class="h-6 w-6"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-gray-300">
+                        <i data-feather="instagram" class="h-6 w-6"></i>
+                    </a>
+                </div>
+                <p class="mt-8 text-base text-gray-400 md:mt-0 md:order-1">
+                    &copy; 2023 FortisCo AI. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        feather.replace();
+    </script>
+</body>
+</html>
